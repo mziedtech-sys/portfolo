@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVEX - Game Developer & Web Designer.">
+  <title>NOVEX | Developer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #14243b;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1120px;
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e5eaf1;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .nav-links .talk {
+      background: #1d4ed8;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 6px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 23px;
+      cursor: pointer;
+      color: #14243b;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: white;
+      padding: 100px 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .availability {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid #e5eaf1;
+      border-radius: 30px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .availability span {
+      color: #16a36a;
+      margin-right: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 6vw, 70px);
+      line-height: 1.1;
+      letter-spacing: -4px;
+      margin: 25px 0 10px;
+    }
+
+    .hero h1 span {
+      color: #2563eb;
+    }
+
+    .hero h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 span {
+      color: #2563eb;
+    }
+
+    .hero p {
+      color: #64748b;
+      max-width: 500px;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: #1d4ed8;
+      color: white;
+    }
+
+    .btn-secondary {
+      border: 1px solid #dce3ec;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      min-height: 380px;
+      background: #f1f5f9;
+      border: 1px solid #e5eaf1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #64748b;
+    }
+
+    .hero-image i {
+      font-size: 90px;
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-label {
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      font-size: 38px;
+      letter-spacing: -2px;
+      margin: 12px 0;
+    }
+
+    .section-description {
+      color: #64748b;
+      font-size: 14px;
+      max-width: 550px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: #f8fafc;
+    }
+
+    .about-text {
+      max-width: 750px;
+      margin-top: 25px;
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .about-text p {
+      margin-bottom: 15px;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      background: white;
+    }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      margin-top: 40px;
+    }
+
+    .skill-group h3 {
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .skill-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .skill {
+      background: white;
+      border: 1px solid #e5eaf1;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: .2s;
+    }
+
+    .skill:hover {
+      border-color: #2563eb;
+      transform: translateY(-3px);
+    }
+
+    .skill i {
+      color: #2563eb;
+      font-size: 21px;
+      width: 30px;
+      text-align: center;
+    }
+
+    .skill h4 {
+      font-size: 13px;
+    }
+
+    .skill small {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      background: #f8fafc;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid #e5eaf1;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(15,23,42,.07);
+    }
+
+    .project-image {
+      height: 230px;
+      background: #e9eff7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #3d6597;
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .project-image.trail {
+      background: #e9e7df;
+      color: #697568;
+    }
+
+    .project-info {
+      padding: 25px;
+    }
+
+    .category {
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .project-info h3 {
+      font-size: 21px;
+      margin: 10px 0;
+    }
+
+    .project-info p {
+      color: #64748b;
+      font-size: 13px;
+      min-height: 65px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .tags span {
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 10px;
+    }
+
+    .status {
+      color: #64748b;
+      font-size: 11px;
+      border-top: 1px solid #e5eaf1;
+      padding-top: 15px;
+    }
+
+    .status span {
+      color: #d99b39;
+      margin-right: 5px;
+    }
+
+    /* SOCIAL */
+
+    .social {
+      background: white;
+    }
+
+    .social-list {
+      max-width: 700px;
+      margin-top: 30px;
+    }
+
+    .social-item {
+      padding: 17px;
+      border-bottom: 1px solid #e5eaf1;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: .2s;
+    }
+
+    .social-item:hover {
+      color: #2563eb;
+      padding-left: 23px;
+    }
+
+    .social-item i {
+      font-size: 21px;
+      width: 30px;
+      text-align: center;
+    }
+
+    .social-item span {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: #14243b;
+      color: white;
+    }
+
+    .contact .section-title {
+      color: white;
+      font-size: 48px;
+    }
+
+    .contact p {
+      color: #b2bfd0;
+      font-size: 14px;
+    }
+
+    .email {
+      display: inline-block;
+      margin-top: 25px;
+      color: #8db7fa;
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #101d30;
+      color: white;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer p {
+      color: #94a3b8;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 17px;
+    }
+
+    .footer-socials a {
+      color: #94a3b8;
+      transition: .2s;
+    }
+
+    .footer-socials a:hover {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid #e5eaf1;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-image {
+        min-height: 280px;
+      }
+
+      .skill-groups,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact .section-title {
+        font-size: 40px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">NOVEX<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="talk">Let's Talk</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div>
+        <div class="availability">
+          <span>●</span> Independent Developer
+        </div>
+
+        <h1>Hi, I'm <span>NOVEX.</span></h1>
+
+        <h2>Game Developer <span>&</span> Web Designer</h2>
+
+        <p>
+          I build interactive games and create modern websites.
+          I enjoy turning ideas into functional digital experiences
+          through creativity and code.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">View My Work →</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+
+      
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <span class="section-label">ABOUT ME</span>
+      <h2 class="section-title">About Me</h2>
+
+      <div class="about-text">
+        <p>
+          I'm an independent developer passionate about game development
+          and web design.
+        </p>
+
+        <p>
+          I use Godot and GDScript to develop games, while working with
+          HTML and CSS to build clean and responsive websites.
+        </p>
+
+        <p>
+          I'm always learning, experimenting, and working on new projects
+          to improve my skills.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <span class="section-label">MY EXPERTISE</span>
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-description">
+        The technologies and tools I use to build digital experiences.
+      </p>
+
+      <div class="skill-groups">
+
+        <div>
+          <h3>Programming & Game Development</h3>
+
+          <div class="skill-list">
+            <div class="skill">
+              <i class="fas fa-gamepad"></i>
+              <div>
+                <h4>Godot Engine</h4>
+                <small>Game Engine</small>
+              </div>
+            </div>
+
+            <div class="skill">
+              <i class="fas fa-code"></i>
+              <div>
+                <h4>GDScript</h4>
+                <small>Game Programming</small>
+              </div>
+            </div>
+
+            <div class="skill">
+              <i class="fas fa-cubes"></i>
+              <div>
+                <h4>2D Game Development</h4>
+                <small>Game Design & Development</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Web Development</h3>
+
+          <div class="skill-list">
+            <div class="skill">
+              <i class="fab fa-html5"></i>
+              <div>
+                <h4>HTML5</h4>
+                <small>Web Structure</small>
+              </div>
+            </div>
+
+            <div class="skill">
+              <i class="fab fa-css3-alt"></i>
+              <div>
+                <h4>CSS3</h4>
+                <small>Web Styling</small>
+              </div>
+            </div>
+
+            <div class="skill">
+              <i class="fas fa-mobile-alt"></i>
+              <div>
+                <h4>Responsive Web Design</h4>
+                <small>Responsive Layouts</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <span class="section-label">SELECTED WORK</span>
+      <h2 class="section-title">My Projects</h2>
+      <p class="section-description">
+        A selection of projects I'm currently working on.
+      </p>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-image">
+            ARCADIA
+          </div>
+
+          <div class="project-info">
+            <span class="category">GAME DEVELOPMENT</span>
+            <h3>ARCADIA</h3>
+
+            <p>
+              An ongoing game development project focused on creating
+              an engaging gaming experience.
+            </p>
+
+            <div class="tags">
+              <span>Game Development</span>
+            </div>
+
+            <div class="status">
+              <span>●</span> In Development
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image trail">
+            THE LAST TRAIL
+          </div>
+
+          <div class="project-info">
+            <span class="category">2D GAME DEVELOPMENT</span>
+            <h3>THE LAST TRAIL</h3>
+
+            <p>
+              A 2D pixel-art adventure game featuring an immersive
+              storyline, mysterious environments, and challenging enemies.
+            </p>
+
+            <div class="tags">
+              <span>Godot</span>
+              <span>GDScript</span>
+              <span>2D Pixel Art</span>
+            </div>
+
+            <div class="status">
+              <span>●</span> In Development
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="social">
+    <div class="container">
+      <span class="section-label">LET'S CONNECT</span>
+      <h2 class="section-title">Find Me Online</h2>
+      <p class="section-description">
+        Follow me on social media and explore my work.
+      </p>
+
+      <div class="social-list">
+
+        <a class="social-item" href="https://www.youtube.com/@N%C3%98VEXm_12" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-youtube"></i>
+          <span>YouTube</span>
+        </a>
+
+        <a class="social-item" href="https://www.facebook.com/profile.php?id=61593936015608" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook"></i>
+          <span>Facebook</span>
+        </a>
+
+        <a class="social-item" href="https://www.tiktok.com/@novex990" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-tiktok"></i>
+          <span>TikTok</span>
+        </a>
+
+        <a class="social-item" href="https://github.com/aboziedm287-commits?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i>
+          <span>GitHub</span>
+        </a>
+
+        <a class="social-item" href="https://mziedtech-sys.itch.io/" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-gamepad"></i>
+          <span>itch.io</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <span class="section-label">GET IN TOUCH</span>
+
+      <h2 class="section-title">Let's Work Together</h2>
+
+      <p>
+        Have a project or an interesting idea?
+        Feel free to get in touch.
+      </p>
+
+      <a href="mailto:mziedtech@gmail.com" class="email">
+        mziedtech@gmail.com →
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        <a href="#home" class="logo">NOVEX<span>.</span></a>
+        <p>Game Developer & Web Designer</p>
+        <p>© 2026 NOVEX. All Rights Reserved.</p>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@N%C3%98VEXm_12" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61593936015608" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.tiktok.com/@novex990" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://github.com/aboziedm287-commits?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://mziedtech-sys.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io"><i class="fas fa-gamepad"></i></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+      menuBtn.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+  </script>
+
+</body>
+</html>
